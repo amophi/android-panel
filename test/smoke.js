@@ -120,7 +120,9 @@ console.log('');
 
 // A t() call with no Korean entry would leave the panel half-translated.
 const source = fs.readFileSync(path.join(ROOT, 'extension.js'), 'utf8');
-const used = [...new Set([...source.matchAll(/(?<![A-Za-z0-9_.])t\('([^']*)'/g)].map((m) => m[1]))];
+// Either quote, and the string may start on the next line: a formatter does both to long calls.
+const used = [...new Set([...source.matchAll(/(?<![A-Za-z0-9_.])t\(\s*(['"])((?:(?!\1)[^\\])*)\1/g)].map((m) => m[2]))];
+check('t() strings were found at all', used.length > 0, 'the pattern no longer matches how extension.js calls t()');
 const korean = JSON.parse(fs.readFileSync(path.join(ROOT, 'l10n', 'bundle.l10n.ko.json'), 'utf8'));
 const untranslated = used.filter((k) => !(k in korean));
 const stale = Object.keys(korean).filter((k) => !used.includes(k));
