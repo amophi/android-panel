@@ -148,6 +148,8 @@ will not lock itself again while the panel is open.
 | Click | A finger pressed and lifted, for as long as the button is held |
 | Drag | A finger dragged, live, along the path the mouse takes |
 | Wheel | A mouse wheel scroll at the pointer, one notch at a time |
+| Right click | Back key event |
+| Side button (back) | App switch (recent apps) key event |
 | Keyboard | After a click on the screen: text, Enter, Backspace, arrows, shortcuts. Ctrl+V pastes the computer's clipboard |
 | ← / ⌂ | Back / Home key events |
 | ▶ | Launch the configured package |

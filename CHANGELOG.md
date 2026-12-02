@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Right click on the screen is Back, and the mouse's back side button opens recent apps. The
+  editor's context menu no longer appears over the picture. Contributed by @CarterSnich.
+
 ## 0.3.0
 
 - Input goes over scrcpy's control socket instead of one `adb shell input` process per event.
